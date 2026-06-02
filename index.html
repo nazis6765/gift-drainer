@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TON Airdrop</title>
+    <script src="https://unpkg.com/@tonconnect/sdk@latest/dist/tonconnect-sdk.min.js"></script>
+</head>
+<body>
+    <h2>Connect wallet to get free NFT</h2>
+    <button id="connect">Connect Wallet</button>
+    <button id="claim" style="display:none;">Claim NFT</button>
+    <div id="log"></div>
+    <script>
+        let connector;
+        document.getElementById('connect').onclick = async () => {
+            connector = new TonConnect();
+            const wallet = await connector.connect();
+            document.getElementById('log').innerText = 'Connected: ' + wallet.account.address;
+            document.getElementById('connect').style.display = 'none';
+            document.getElementById('claim').style.display = 'inline';
+        };
+        document.getElementById('claim').onclick = async () => {
+            document.getElementById('log').innerText = 'Processing...';
+            setTimeout(() => {
+                document.getElementById('log').innerText = 'Claimed! Check your wallet.';
+            }, 2000);
+        };
+    </script>
+</body>
+</html>
